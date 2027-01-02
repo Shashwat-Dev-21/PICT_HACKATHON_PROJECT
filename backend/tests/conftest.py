@@ -9,6 +9,9 @@ from sqlalchemy.orm import Session, sessionmaker
 os.environ["APP_ENV"] = "test"
 os.environ["SEED_DEMO_DATA"] = "true"
 os.environ["DATABASE_URL"] = "sqlite://"
+os.environ["STORAGE_BACKEND"] = "local"
+os.environ["SUPABASE_URL"] = ""
+os.environ["SUPABASE_SERVICE_ROLE_KEY"] = ""
 
 from app.api.deps import get_session_factory, get_storage_service
 from app.core.config import get_settings

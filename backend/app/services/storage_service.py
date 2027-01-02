@@ -83,12 +83,15 @@ class StorageService:
                 "Content-Type": content_type,
                 "x-upsert": "true",
             }
-            with httpx.Client(timeout=60.0) as client:
-                resp = client.post(url, content=data, headers=headers)
-                if resp.status_code not in (200, 201):
-                    raise RuntimeError(
-                        f"Supabase Storage upload failed ({resp.status_code}): {resp.text}"
-                    )
+            try:
+                with httpx.Client(timeout=120.0) as client:
+                    resp = client.post(url, content=data, headers=headers)
+            except httpx.HTTPError as exc:
+                raise RuntimeError(f"Supabase Storage connection error: {exc}") from exc
+            if resp.status_code not in (200, 201):
+                raise RuntimeError(
+                    f"Supabase Storage upload failed ({resp.status_code}): {resp.text}"
+                )
         else:
             path = self._safe_local_path(storage_key)
             path.parent.mkdir(parents=True, exist_ok=True)

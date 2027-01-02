@@ -310,7 +310,10 @@ export const module1Service = {
     const { data } = await apiClient.post<BackendDataset>(
       "/datasets/upload",
       formData,
-      { headers: { "Content-Type": "multipart/form-data" } }
+      {
+        headers: { "Content-Type": "multipart/form-data" },
+        timeout: 120000,
+      }
     );
     return data;
   },
